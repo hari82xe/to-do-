@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DailyTask - A simple and organized personal task management application.">
+    <title>DailyTask | Task Manager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <span>DailyTask</span>
+        </div>
+
+        <p class="side-label">WORKSPACE</p>
+
+        <nav class="navigation" aria-label="Task navigation">
+            <button type="button" class="nav-link active" data-filter="all">
+                <span class="nav-symbol">▦</span>
+                <span>All Tasks</span>
+                <span class="nav-count" id="all-count">0</span>
+            </button>
+
+            <button type="button" class="nav-link" data-filter="active">
+                <span class="nav-symbol">◷</span>
+                <span>In Progress</span>
+            </button>
+
+            <button type="button" class="nav-link" data-filter="completed">
+                <span class="nav-symbol">✓</span>
+                <span>Completed</span>
+            </button>
+
+            <button type="button" class="nav-link" data-filter="overdue">
+                <span class="nav-symbol">!</span>
+                <span>Overdue</span>
+            </button>
+        </nav>
+
+        <p class="side-label category-label">CATEGORIES</p>
+
+        <div class="category-list">
+            <div><span class="dot study"></span> Study</div>
+            <div><span class="dot work"></span> Work</div>
+            <div><span class="dot personal"></span> Personal</div>
+        </div>
+    </aside>
+
+    
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR PRODUCTIVITY SPACE</p>
+                <h1>My Tasks<span>.</span></h1>
+                <p class="subtitle" id="today-date">
+                    Stay focused and get things done.
+                </p>
+            </div>
+
+            <div class="today-pill">
+                ◷ <span id="today-label">Today</span>
+            </div>
+        </header>
+
+       
+        <section class="overview">
+
+            <div class="welcome-card">
+                <div>
+                    <p class="welcome-tag">DAILY OVERVIEW</p>
+                    <h2>Make today count.</h2>
+                    <p>Small steps every day lead to big results.</p>
+                </div>
+
+                <div class="welcome-art">✦</div>
+            </div>
+
+            <div class="stat-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon purple">▦</span>
+                    </div>
+                    <strong id="total-stat">0</strong>
+                    <small>Tasks created</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>In Progress</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <strong id="active-stat">0</strong>
+                    <small>Still to complete</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <strong id="completed-stat">0</strong>
+                    <small>Tasks finished</small>
+                </article>
+
+            </div>
+        </section>
+
+        
+        <section class="progress-card">
+            <div class="progress-heading">
+                <div>
+                    <h3>Task progress</h3>
+                    <p>Track your completed tasks.</p>
+                </div>
+                <strong id="progress-percent">0%</strong>
+            </div>
+
+            <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="Task completion progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="progress-bar"
+            >
+                <div id="progress-fill"></div>
+            </div>
+
+            <div class="progress-footer">
+                <span id="progress-message">You have just started. Keep going!</span>
+                <span id="progress-fraction">0 of 0 tasks</span>
+            </div>
+        </section>
+
+       
+        <section class="tasks-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Task list</h2>
+                    <p>Organize your day, one task at a time.</p>
+                </div>
+
+                <button type="button" class="add-button" id="open-form">
+                    + Add New Task
+                </button>
+            </div>
+
+           
+            <div class="toolbar">
+
+                <div class="filter-tabs" aria-label="Filter tasks">
+                    <button type="button" class="filter-btn selected" data-filter="all">
+                        All
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="active">
+                        Active
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="overdue">
+                        Overdue
+                    </button>
+                </div>
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search tasks..."
+                    aria-label="Search tasks"
+                >
+            </div>
+
+           
+            <form id="task-form" class="task-form hidden">
+
+                <div class="form-heading">
+                    <h3 id="form-title">Create a new task</h3>
+                    <button type="button" id="close-form" class="close-button" aria-label="Close form">
+                        ×
+                    </button>
+                </div>
+
+                <label for="task-title">Task name</label>
+                <input
+                    type="text"
+                    id="task-title"
+                    placeholder="What do you need to do?"
+                    maxlength="100"
+                    required
+                >
+
+                <div class="form-row">
+
+                    <div>
+                        <label for="task-category">Category</label>
+                        <select id="task-category">
+                            <option value="Study">Study</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="task-date">Due date</label>
+                        <input type="date" id="task-date">
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button" id="cancel-form">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-button" id="save-button">
+                        Add Task
+                    </button>
+                </div>
+
+            </form>
+
+            
+            <div class="task-list" id="task-list"></div>
+
+            
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">✦</div>
+                <h3>No tasks found</h3>
+                <p>Add a new task or try another filter.</p>
+            </div>
+
+            <div class="list-footer">
+                <span id="list-count">Showing 0 tasks</span>
+                <button type="button" id="clear-completed">
+                    Clear completed
+                </button>
+            </div>
+
+        </section>
+
+        <footer>
+            <span>Stay organized. Stay productive.</span>
+            <span>DailyTask © 2026</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
